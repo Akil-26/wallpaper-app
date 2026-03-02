@@ -5,8 +5,10 @@ import 'package:http/http.dart' as http;
 import 'fullscreen.dart';
 
 class Wallpaper extends StatefulWidget {
+  const Wallpaper({super.key});
+
   @override
-  _WallpaperState createState() => _WallpaperState();
+  State<Wallpaper> createState() => _WallpaperState();
 }
 
 class _WallpaperState extends State<Wallpaper> {
@@ -26,7 +28,7 @@ class _WallpaperState extends State<Wallpaper> {
       setState(() {
         images = result['photos'];
       });
-      print(images[0]);
+      debugPrint(images[0].toString());
     });
   }
 
@@ -35,7 +37,7 @@ class _WallpaperState extends State<Wallpaper> {
       page = page + 1;
     });
     String url =
-        'https://api.pexels.com/v1/curated?per_page=80&page=' + page.toString();
+        'https://api.pexels.com/v1/curated?per_page=80&page=$page';
     await http.get(Uri.parse(url), headers: {'Authorization': 'YOUR_KEY'}).then(
         (value) {
       Map result = jsonDecode(value.body);
@@ -51,8 +53,7 @@ class _WallpaperState extends State<Wallpaper> {
       body: Column(
         children: [
           Expanded(
-            child: Container(
-              child: GridView.builder(
+            child: GridView.builder(
                   itemCount: images.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisSpacing: 2,
@@ -78,7 +79,6 @@ class _WallpaperState extends State<Wallpaper> {
                       ),
                     );
                   }),
-            ),
           ),
           InkWell(
             onTap: () {

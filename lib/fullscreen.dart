@@ -1,3 +1,4 @@
+import 'dart:developer' as developer;
 import 'dart:io'; // required for File
 
 import 'package:flutter/material.dart';
@@ -27,12 +28,12 @@ class _FullScreenState extends State<FullScreen> {
     });
 
     try {
-      print('Downloading image from: ${widget.imageurl}');
+      developer.log('Downloading image from: ${widget.imageurl}');
 
       final File file = await DefaultCacheManager().getSingleFile(widget.imageurl);
 
-      print('Downloaded to: ${file.path}');
-      print('Setting wallpaper for location: $location');
+      developer.log('Downloaded to: ${file.path}');
+      developer.log('Setting wallpaper for location: $location');
 
       // FIXED: pass the File object (not file.path)
       final String? result = await WallpaperManagerPlus().setWallpaper(
@@ -40,7 +41,7 @@ class _FullScreenState extends State<FullScreen> {
         location,
       );
 
-      print('Result from plugin: $result');
+      developer.log('Result from plugin: $result');
 
       if (!mounted) return;
 
@@ -67,8 +68,8 @@ class _FullScreenState extends State<FullScreen> {
         );
       }
     } catch (e, stack) {
-      print('Exception: $e');
-      print('Stack: $stack');
+      developer.log('Exception: $e');
+      developer.log('Stack: $stack');
 
       if (!mounted) return;
 
@@ -139,27 +140,44 @@ class _FullScreenState extends State<FullScreen> {
       bottomNavigationBar: BottomAppBar(
         color: Colors.black87,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              ElevatedButton.icon(
-                onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.homeScreen),
-                icon: const Icon(Icons.home),
-                label: const Text('Home'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.blueGrey),
+              Flexible(
+                child: ElevatedButton.icon(
+                  onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.homeScreen),
+                  icon: const Icon(Icons.home, size: 18),
+                  label: const Text('Home', overflow: TextOverflow.ellipsis),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  ),
+                ),
               ),
-              ElevatedButton.icon(
-                onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.lockScreen),
-                icon: const Icon(Icons.lock),
-                label: const Text('Lock'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.blueGrey),
+              const SizedBox(width: 6),
+              Flexible(
+                child: ElevatedButton.icon(
+                  onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.lockScreen),
+                  icon: const Icon(Icons.lock, size: 18),
+                  label: const Text('Lock', overflow: TextOverflow.ellipsis),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.blueGrey,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  ),
+                ),
               ),
-              ElevatedButton.icon(
-                onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.bothScreens),
-                icon: const Icon(Icons.phone_android),
-                label: const Text('Both'),
-                style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
+              const SizedBox(width: 6),
+              Flexible(
+                child: ElevatedButton.icon(
+                  onPressed: _isLoading ? null : () => _setWallpaper(WallpaperManagerPlus.bothScreens),
+                  icon: const Icon(Icons.phone_android, size: 18),
+                  label: const Text('Both', overflow: TextOverflow.ellipsis),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  ),
+                ),
               ),
             ],
           ),
